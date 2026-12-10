@@ -46,7 +46,7 @@ Optional hosted Augmentation AI Console (open public sign-up at `https://augment
 - **Pro:** `CAD $19.99/mo` (`5 GB`)
 - **Unlimited:** `CAD $49.99/mo` (`350 GB`)
 - **Prepaid Usage Wallet:** from `CAD $10`
-- **Downloads & Android Phone Link (`v2.6.1`):** `https://augmentationai.com/download/` and `https://augmentationai.com/phone/`
+- **Downloads & Android Phone Link (`v2.5.9`):** `https://augmentationai.com/download/` and `https://augmentationai.com/phone/`
 
 ---
 
