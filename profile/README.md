@@ -13,7 +13,7 @@ Local-first open-source memory for AI agents and self-hosted post-quantum overla
 
 | Project | Stack | What It Does | Release |
 |---|---|---|---|
-| **[augmem](https://github.com/augmentation-ai/augmem)** | Rust (`13.9 MB` single binary) | Local-first persistent memory engine and MCP server for AI coding agents. `0 MB` idle RAM, `1 ms` lazy opens, `8-25 MiB` active RAM, `~37 ms` exact cosine scan at `1.03M x 384`, `0` LLM calls in memory/retrieval. | `v0.3.0` |
+| **[augmem](https://github.com/augmentation-ai/augmem)** | Rust (`14.7 MB` single binary) | Local-first persistent memory engine and MCP server for AI coding agents. `0 MB` idle RAM, `1 ms` lazy opens, `8-25 MiB` active RAM, `~37 ms` exact cosine scan at `1.03M x 384`, `0` LLM calls in memory/retrieval. | `v0.3.0` |
 | **[VPQN](https://github.com/augmentation-ai/VPQN)** | Go `1.27.4` (`tsnet` + `headscale`) | Self-hosted post-quantum overlay mesh VPN using user-space `tsnet` (no kernel VPN driver required), stock `headscale` coordination, fail-closed `derper`/`vpqn-admit` relays, hybrid `ML-KEM-768 + X25519` WireGuard PQ, and `X25519MLKEM768` PQ TLS (`--pq require`). Linux/Windows/macOS + Android `.aar` via `gomobile`. | `v0.1.1` (`pre-external-audit`) |
 
 ---
