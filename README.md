@@ -1,2 +1,3 @@
-# .github
-Public organization profile and community health files for Augmentation AI (augmem &amp; VPQN).
+# Augmentation AI
+
+Organization profile and default community guidelines for augmem, VPQN and Augur.
