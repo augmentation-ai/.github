@@ -1,45 +1,41 @@
 # Augmentation AI
 
-Open-source tools for persistent agent memory, private networking and local model inference.
+Start a task in one assistant. Change the plan in another. Pick up the latest decision in a fresh chat, with the original still available to check.
 
-[Website](https://augmentationai.com/) | [Documentation](https://augmentationai.com/docs/) | [Benchmarks](https://augmentationai.com/benchmarks/) | [Engineering Due Diligence](https://augmentationai.com/security/#verification) | [Changelog](https://augmentationai.com/changelog/) | [Downloads](https://augmentationai.com/download/)
+[Documentation](https://augmentationai.com/docs/) | [Benchmarks](https://augmentationai.com/benchmarks/) | [Release history](https://augmentationai.com/changelog)
 
-## Open-source projects
+## Choose a starting point
 
-| Project | What it does | Version | License |
-|---|---|---|---|
-| [augmem](https://github.com/augmentation-ai/augmem) | Local-first Rust memory engine and MCP server for AI agents. Single native binary (~16 MB Linux x86_64), 23 deterministic scripted tools, zero LLMs organizing memory. | [v0.5.4](https://github.com/augmentation-ai/augmem/releases/tag/v0.5.4) | AGPL-3.0-or-later |
-| [VPQN](https://github.com/augmentation-ai/VPQN) | Self-hosted post-quantum overlay mesh VPN with hybrid ML-KEM-768 + X25519 WireGuard and X25519MLKEM768 TLS. Includes AugShell remote shell and native Android VPN client (Go 1.27.5, Waves 1-42 merged on main). | [v0.2.0](https://github.com/augmentation-ai/VPQN/releases/tag/v0.2.0) | AGPL-3.0-or-later |
-| [Augur](https://github.com/augmentation-ai/Augur) | Pure-Rust local mixture-of-experts inference and agent runtime on Linux using memory-mapped model files. Five stripped Linux x86_64 binaries, zero Python runtime. | [v0.4.0](https://github.com/augmentation-ai/Augur/releases/tag/v0.4.0) | Apache-2.0 |
+| Project | Start here | Release |
+| --- | --- | --- |
+| [augmem](https://github.com/augmentation-ai/augmem) | Give agents a shared local store with hybrid search, history and scripted tools. | [Rust v0.5.4](https://github.com/augmentation-ai/augmem/releases/tag/v0.5.4) / [Python v0.5.5](https://pypi.org/project/augmem/) |
+| [Augur](https://github.com/augmentation-ai/Augur) | Run local inference, route requests and stream responses on your own hardware. | [v0.5.0](https://github.com/augmentation-ai/Augur/releases/tag/v0.5.0) |
+| [VPQN](https://github.com/augmentation-ai/VPQN) | Connect devices you operate. AugShell supports remote work and file transfers. | [v0.2.1](https://github.com/augmentation-ai/VPQN/releases/tag/v0.2.1) / pre-external-audit |
 
-VPQN is explicitly pre-external-audit; review its [security policy](https://github.com/augmentation-ai/VPQN/blob/main/SECURITY.md) before deployment. For Augur, Apache-2.0 covers the source on `main`; verify terms included with individual model weights and older binary releases.
+## Demo showcase
 
-## Engineering Due Diligence & Reproducible Verification
+[![Six models repair one Rust bug](https://i.ytimg.com/vi/JrXZK6kx014/hqdefault.jpg)](https://youtu.be/JrXZK6kx014)
 
-Every public release is backed by deterministic verification scripts and offline receipts you can rerun directly from the repositories:
+**[Six models repair one Rust bug](https://youtu.be/JrXZK6kx014)**  
+Augur, Neon, MiniMax, Z.ai, Astra and DeepSeek work through a packet rollover bug. Follow a changed rule into the fix, 12 passing tests and an independent check of 458,752 cases.
 
-- **VPQN (`main`, PR #23 Waves 1-42, Go 1.27.5):** 3,674,105 deterministic check iterations across 328 fail-closed clusters, 602 race-enabled Go tests (`go test -race`) across 26 packages, and 6/6 CI green on `main` (pre-external-audit). Rerun `bash tools/run_vpqn_hardening_gates.sh` and `bash scripts/preship.sh` in [VPQN](https://github.com/augmentation-ai/VPQN).
-- **augmem ([v0.5.4](https://github.com/augmentation-ai/augmem/releases/tag/v0.5.4), Waves 1-42 hardening rollup live on GitHub Releases, PyPI, GHCR, and the Official MCP Registry):** 57/57 Rust hardening suites (851,305 checks), 403/403 Python hardening tests, 1,364 engine unit tests, 13 bundled skills, zero LLMs organizing memory, and 23 deterministic scripted tools. Self-reported hosted LongMemEval-S run (2026-12-12): 490/500 = 98.0% (Wilson 95% CI 96.36%-98.91%; Fresh-267 262/267 = 98.13%, Lab-233 228/233 = 97.85%). Rerun `python3 bench/longmemeval-s-20261212/verify.py` `python3 bench/verify_receipts.py`, `bash tools/run_augmem_hardening_gates.sh`, and `bash python/tools/run_gates.sh` in [augmem](https://github.com/augmentation-ai/augmem).
-- **Augur (`v0.4.0`, Apache-2.0):** Five stripped pure-Rust Linux x86_64 binaries with zero Python runtime, clean-room preship verification (`243/243` files, `0` findings), and 48/48 auxiliary hardening suites (478,958 checks). Rerun `bash scripts/preship-augur.sh --repo .` and `cargo test --workspace` in [Augur](https://github.com/augmentation-ai/Augur).
+[![One bakery, four assistants](https://i.ytimg.com/vi/M8pCfC6Hpy8/hqdefault.jpg)](https://youtu.be/M8pCfC6Hpy8)
 
-Verification methodology, receipts and changelog: [Security & verification](https://augmentationai.com/security/#verification), [Benchmarks](https://augmentationai.com/benchmarks/), [Changelog](https://augmentationai.com/changelog/).
+**[One bakery, four assistants](https://youtu.be/M8pCfC6Hpy8)**  
+Save a flower preference and a flour order, change both, then open a fresh chat. Watch it find white orchids and Valley Flour and decline to invent a phone number.
 
-## Run augmem locally
+[Original v0.1.0 Live Hub Demo](https://github.com/augmentation-ai/augmem/releases/download/v0.1.0/augmem-v0.1.0-live-hub-demo.mp4) | Three clients share a store and revisit a decision.
 
-After [installing augmem](https://github.com/augmentation-ai/augmem#readme), start a local MCP server over stdio:
+The films replay isolated work in the Console. The bakery uses synthetic data and a relevance filter. Reminders, messages, sign-in and the device map are illustrations. The Rust repair is a learning candidate. The films do not measure network speed or train model weights.
 
-```bash
-~/.augmem/augmem --mcp --store ~/.augmem/memory.store
-```
+## How well does the hosted system remember?
 
-For hosted synchronization across devices, see the [Console documentation](https://augmentationai.com/docs/).
+**LongMemEval-S** | **98.0%** (490/500) overall and **98.13%** (262/267) on held-out Fresh-267. The full set includes development questions. The system handled 78/78 knowledge updates and 30/30 overlapping abstention items.
 
-## LongMemEval-S
+[Self-reported hosted results](https://augmentationai.com/benchmarks/) used a private encoder adapter and Claude Opus 5.5 as reader. The official `evaluate_qa.py` used `gpt-4o-2024-08-06` as grader. These scores measure answered questions. Local retrieval has its own [evaluation procedure](https://github.com/augmentation-ai/augmem/tree/main/bench/longmemeval-s-20261212).
 
-Augmentation AI's hosted system scored **98.0% (490/500)** in a self-reported run (2026-12-12). The hosted system retrieved and assembled the evidence, Claude Opus 5.5 read it and answered the questions, and the unmodified official evaluator graded the answers with `gpt-4o-2024-08-06`. Standalone open-core `augmem` excludes the proprietary hosted encoder adapter.
+## Try one handoff
 
-[Inspect the 500 graded outputs and verify offline](https://github.com/augmentation-ai/augmem/tree/main/bench/longmemeval-s-20261212).
+Install [augmem](https://github.com/augmentation-ai/augmem#linux-quickstart), connect two MCP clients to the same store and save your next delivery date. Correct it in the second client. Open a new conversation and ask for the current date and the previous decision.
 
-## Community
-
-Read the [contribution guide](https://github.com/augmentation-ai/.github/blob/main/CONTRIBUTING.md) and [code of conduct](https://github.com/augmentation-ai/.github/blob/main/CODE_OF_CONDUCT.md). Contact [admin@augmentationai.com](mailto:admin@augmentationai.com) and follow the [security policy](https://github.com/augmentation-ai/.github/blob/main/SECURITY.md) for private reports.
+If this saves you setup time, [star augmem on GitHub](https://github.com/augmentation-ai/augmem) and share your use case. [Contributing](https://github.com/augmentation-ai/.github/blob/main/CONTRIBUTING.md)
