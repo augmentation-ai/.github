@@ -15,7 +15,7 @@
 | **[auglang](https://github.com/augmentation-ai/auglang)** | **[v3.0.1](https://github.com/augmentation-ai/auglang/releases/tag/v3.0.1)** (`v3.0.0` tarball) | `32`-binary stack = **`3.463 MiB`** | Self-compiled typed systems language with explicit effects (`effect[Pure]`, `effect[Io]`), linear ownership diagnostics, Merkle AST caching, `36` stdlib modules, zero-libc `x86-64` ELF, hardened C11 PIE, & `16 KiB` AArch64 static ELF codegen. |
 | **[Augur](https://github.com/augmentation-ai/Augur)** | **[v0.6.1](https://github.com/augmentation-ai/Augur/releases/tag/v0.6.1)** (`7` Pure-AugLang bins in `544 KB`) + `v0.5.0` Rust | **`205 KB`** AVX2 CPU engine | Local CPU-first AI runtime: runs `5-9 GB` GGUF/MoE models (up to `24B` MoE) on a `15 GB` laptop CPU with zero GPU/Python/C++, `14.22x` 2-bit Walsh-Hadamard KV cache compression, `320 KB` on-CPU rank-16 LoRA trainer, `77 ms` dynamic peer mesh failover, & `2.968 ms` reflex router. |
 | **[augmem](https://github.com/augmentation-ai/augmem)** | **[v0.5.4](https://github.com/augmentation-ai/augmem/releases/tag/v0.5.4)** + PyPI `0.5.5` (`v0.6.0` Pure-AugLang shadow candidate) | **`98.0%` (`490/500`)** LongMemEval-S | Deterministic zero-LLM persistent AI memory & MCP server using scripted tools. Offline Pure-AugLang `v0.6.0` (`322-350 KiB`) runs `100K` records in `28.2 MiB` RSS, packs `99.15%` gold sessions in `4 KiB`, and diffs grounding in `7.8 us/query`. |
-| **[VPQN](https://github.com/augmentation-ai/VPQN)** | **[v0.2.1](https://github.com/augmentation-ai/VPQN/releases/tag/v0.2.1)** (+ Pure-AugLang zero-libc bridge) | Zero external control plane | Self-hosted post-quantum WireGuard private device mesh + `AugShell` agent daemon + Pure-AugLang `x64`/`16 KiB arm64` CLI bridge. Pre-external-audit (`MAINNET_ENABLED=false`). |
+| **[VPQN](https://github.com/augmentation-ai/VPQN)** | **[v0.3.0](https://github.com/augmentation-ai/VPQN/releases/tag/v0.3.0)** ([`v0.2.1`](https://github.com/augmentation-ai/VPQN/releases/tag/v0.2.1) Go binaries + Pure-AugLang bridge) | Zero external control plane | Self-hosted post-quantum WireGuard private device mesh + `AugShell` agent daemon + Pure-AugLang `x64`/`16 KiB arm64` CLI bridge. Pre-external-audit (`MAINNET_ENABLED=false`). |
 | **[augnet](https://github.com/augmentation-ai/augnet)** | **[v0.2.0-alpha](https://github.com/augmentation-ai/augnet/releases/tag/v0.2.0-alpha)** (Apache-2.0) | 3-hop `X25519 + ML-KEM-768` | Decentralized post-quantum onion overlay: self-certifying `*.vpqn` addresses, zero-port services, BLAKE3 swarm, and testnet PoUW ledger (`MAINNET_ENABLED=false`, pre-external-audit). |
 
 ## Verified Engineering Highlights (LIVE vs. OFFLINE-SEALED)
@@ -37,8 +37,7 @@
 ```sh
 # 1. AugLang compiler (Linux x86-64)
 curl -fsSLO https://github.com/augmentation-ai/auglang/releases/download/v3.0.0/auglang-3.0.0-linux-x86_64.tar.gz
-tar -xzf auglang-3.0.0-linux-x86_64.tar.gz && cd auglang-3.0.0-linux-x86_64
-sha256sum --strict --quiet -c SHA256SUMS && ./bin/auglang build stdlib/collections.aug --backend x64-elf --opt 3 -o demo && ./demo
+(tar -xzf auglang-3.0.0-linux-x86_64.tar.gz && cd auglang-3.0.0 && sha256sum --strict --quiet -c SHA256SUMS && ./bin/auglang build stdlib/collections.aug --backend x64-elf --opt 3 -o demo && ./demo)
 
 # 2. Augur v0.6.1 Pure-AugLang Linux x86-64 suite (7 binaries, 544 KB total)
 curl -fsSLO https://github.com/augmentation-ai/Augur/releases/download/v0.6.1/augur-v0.6.1-pure-auglang-linux-x86_64.tar.gz
